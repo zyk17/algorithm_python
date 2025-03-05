@@ -6,7 +6,14 @@ import sys
 ## 输出结果
 # sys.stdout.write(str(n) + '\n')
 
-def f():
-    print = 'a'
-    return print
-print(f())
+dic = {1, 2, 3}
+
+print(dic)
+print(next(iter(dic)))
+print(dic)
+print(isinstance(dic, set))
+# print(dic.get(100, 100))
+# print(dic.get(100))
+# print(dic[100])
+
+
