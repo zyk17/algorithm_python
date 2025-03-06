@@ -6,14 +6,6 @@ import sys
 ## 输出结果
 # sys.stdout.write(str(n) + '\n')
 
-dic = {1, 2, 3}
-
-print(dic)
-print(next(iter(dic)))
-print(dic)
-print(isinstance(dic, set))
-# print(dic.get(100, 100))
-# print(dic.get(100))
-# print(dic[100])
-
-
+arr = [1, 2, 3, 4, 5]
+print(arr)
+print(arr[::-1])
