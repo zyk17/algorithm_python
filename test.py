@@ -1,12 +1,20 @@
 import random
 import sys
+from collections import Counter
 
 ## 读取输入
 # n = int(sys.stdin.readline().strip())
 ## 输出结果
 # sys.stdout.write(str(n) + '\n')
 
-arr = [1, 2, 3, 4, 5]
-arr2 = arr + [1]
-print(id(arr) == id(arr2))
-print(arr, arr2)
+# a = ord('a')
+# b = ord('b')
+# print(b - a)
+# print(chr(97))
+
+counter = Counter({'z': 2, 't': 5, "a": 3, "b": 2, "c": 1, "d": 0})
+print(counter)
+# s = [k + str(counter[k])for k in sorted(counter.keys())]
+# print(''.join(s))
+ans = Counter({key: item * 2 for key, item in counter.items()})
+print(ans)
