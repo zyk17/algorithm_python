@@ -7,5 +7,6 @@ import sys
 # sys.stdout.write(str(n) + '\n')
 
 arr = [1, 2, 3, 4, 5]
-print(arr)
-print(arr[::-1])
+arr2 = arr + [1]
+print(id(arr) == id(arr2))
+print(arr, arr2)
