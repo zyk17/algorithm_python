@@ -12,6 +12,7 @@
 # print(arr)
 
 
-s = 'aeiou'
-for i, c in enumerate(s):
-    print(i, c)
+dic = {'a': 1}
+dic['a'] += 1
+# dic['b'] += 1
+print(dic)
