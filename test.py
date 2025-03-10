@@ -3,26 +3,15 @@
 ## 输出结果
 # sys.stdout.write(str(n) + '\n')
 
-class A:
-    t = 0
+# arr = ['1', '2', '-3', '4', '0', '6', '7', '8', '9']
+# # print(list(map(int, arr)))
+# # for t in map(int, arr):
+# #     print(t)
+# transfer = lambda x: 1 if x > 0 else -1 if x < 0 else 0
+# arr = list(map(transfer, map(int, arr)))
+# print(arr)
 
-    def add1(self):
-        self.t += 1
 
-    def add2(self):
-        A.t += 1
-
-
-a = A()
-A.t += 1
-print(A.t, a.t)
-a.t += 1
-print(A.t, a.t)
-A.add1(a)
-print(A.t, a.t)
-A.add2(a)
-print(A.t, a.t)
-a.add1()
-print(A.t, a.t)
-a.add2()
-print(A.t, a.t)
+s = 'aeiou'
+for i, c in enumerate(s):
+    print(i, c)
