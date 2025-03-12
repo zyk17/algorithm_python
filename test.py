@@ -12,7 +12,9 @@
 # print(arr)
 
 
-dic = {'a': 1}
-dic['a'] += 1
-# dic['b'] += 1
-print(dic)
+l, r = [i for i in range(1, 10)], [-i for i in range(1, 10)]
+print(l, r)
+print(list(zip(l, r)))
+
+print(1e9+7)
+print(10 ** 9 + 7)
