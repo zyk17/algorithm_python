@@ -4,11 +4,13 @@
 # sys.stdout.write(str(n) + '\n')
 import collections
 
-# arr = ['1', '2', '-3', '4', '0', '6', '7', '8', '9']
-# # print(list(map(int, arr)))
-# # for t in map(int, arr):
-# #     print(t)
-# transfer = lambda x: 1 if x > 0 else -1 if x < 0 else 0
-# arr = list(map(transfer, map(int, arr)))
-# print(arr)
 
+
+my_dict = {'a': 1, 'b': 2, 'c': 3}
+print("原始字典:", my_dict)
+
+# 删除字典中键为 'b' 的元素
+del my_dict['b']
+print("删除元素后的字典:", my_dict)
+
+print('1' == 1)
