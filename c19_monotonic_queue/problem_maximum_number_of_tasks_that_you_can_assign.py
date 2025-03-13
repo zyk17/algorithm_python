@@ -23,8 +23,6 @@ class Solution:
         def can_finish(n_task):
             # 是否可以完成 n_task个任务
             # 选能力最大的 n_task工人， 和最简单的n_task个任务
-            if n_task > min(m, n):
-                return False
             mono_q = deque()  # 单调队列，从左往右从小到大
             i, j = m - n_task, 0  # 工人&任务的下标, 去见分别为[m - n_task, m-1], [0, n_task - 1]
             cur_pill = 0  # 当前吃了多少药
