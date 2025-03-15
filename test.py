@@ -5,6 +5,6 @@
 import collections
 
 
-
-res = [i for i in range(10)]
-print(*res[2:], sep=' ', end='\n')
+edges = [(1, 2)]
+u, v, w = 0, *edges[0]
+print(u, v, w)
