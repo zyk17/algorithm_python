@@ -3,8 +3,12 @@
 ## 输出结果
 # sys.stdout.write(str(n) + '\n')
 import collections
+import numpy as np
 
-
-edges = [(1, 2)]
-u, v, w = 0, *edges[0]
-print(u, v, w)
+visited = np.full((3, 3), False, dtype=bool)
+visited[:,0] = True
+visited[:,-1] = True
+visited[0,:] = True
+visited[-1,:] = True
+print(visited)
+print(visited[1,1], visited[1][1])
