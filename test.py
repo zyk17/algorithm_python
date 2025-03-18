@@ -5,6 +5,9 @@
 
 
 import numpy as np
-visited = np.full((1, 2, 3), False, dtype=bool)
-visited[(0, 1, 2)] = True
-print(visited)
+
+a = np.full(10, np.inf)
+b = a.copy()
+b[0] = 1
+print(a, b)
+print(type(a), type(b))
