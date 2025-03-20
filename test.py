@@ -4,7 +4,12 @@
 # sys.stdout.write(str(n) + '\n')
 from collections import Counter
 
-import numpy as np
 
-a = Counter('111')
-print(a['0'])
+dp = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+
+result =  max(max(row) for row in dp)
+print(result)
