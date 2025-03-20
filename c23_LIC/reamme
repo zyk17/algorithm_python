@@ -1,0 +1,3 @@
+longest-increasing-subsequence 最长递增子序列相关问题
+
+the key point is ends array and should use bisect_left or bisect_right

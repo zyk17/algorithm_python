@@ -4,12 +4,9 @@
 # sys.stdout.write(str(n) + '\n')
 from collections import Counter
 
-
-dp = [
-    [1, 2, 3],
-    [4, 5, 6],
-    [7, 8, 9]
-]
-
-result =  max(max(row) for row in dp)
-print(result)
+n = 2
+a = [[0, 0]] * n
+b = [[0, 0] for _ in range(n)]
+a[0][0] = 1
+b[0][0] = 1
+print(a,'\n', b)
