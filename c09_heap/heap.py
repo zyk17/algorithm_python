@@ -50,6 +50,11 @@ class Heap:
     def empty(self):
         return self.size == 0
 
+    def peek(self):
+        if self.size == 0:
+            return None
+        return self.nums[0]
+
     def pop(self):
         if self.size == 0:
             return None
