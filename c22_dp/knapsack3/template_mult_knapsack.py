@@ -1,7 +1,12 @@
 '''
-完全背包模版
+多重背包模版
+f1: 尝试+dp缓存
+f: 基于f1修改的基本的多重背包解法: 时间复杂度: O(X*N*sum(C))
+g: 通过二进制枚举数量c，将问题转化为01背包: 时间复杂度: O(X*N*sum(log(C)))
+h: 通过余数分组，窗口维护选择数量，单调队列更新窗口最大值优化: 时间复杂度: O(X*N)
 '''
 from collections import deque
+from functools import cache
 
 import numpy as np
 
@@ -15,6 +20,7 @@ def f1(V, W, C, X):
 
     # i: 第i个物品
     # rest: 背包剩余容量
+    @cache
     def f(i, rest):
         if i == n:
             return 0
@@ -79,25 +85,26 @@ def g(V, W, C, X):
 
 
 # O(X*N))
-# 单调队列优化
-# 愿方程 dp[i][rest] = max{ dp[i+1][rest - t*v] + t*w | 0 ≤ t ≤ min(c, rest // v) }
+# 余数分组，窗口维护选择的数量，单调队列优化
+# 变量，系数声明：=========================
+# X: 背包容量
 # v, w, c: 体积，价值，最多出现的次数
 # i: 第i个选择的物品
 # j：当前背包剩余的容量
 # r: 余数分组：r=j%v 当前背包容量对这个物品的余数，范围[0,v)
-# k: 系数：表示 j 在余数分组内的位置，即 j%v=r  =>  j = r + k*v     # k = j//v向下取整
+# k: 系数：表示 j 在余数分组内的位置，即 j%v=r  =>  j = r + k*v     # k = (j-r)/v 或 k = j//v向下取整
+#       k: 也可以看作是根据r分组后的组内下标，范围：[0, (X-r)//v]   j0 = r, j1 = j0 + v, j2 = j1 + v, j3 = j2+v
 # t: 选择次数：表示选择当前物品的次数（取值范围 [0, c]
 # 1) i是固定的v,w,c是固定的，
-# 2) 根据r分组
-# 3) 来选择j, r是固定的,确定好j后，
-# 4) k也是固定的k==j//v
-# 5) 唯一的变量是t
+# 2) 根据r分组, 来选择j
+# 3) k也是固定的k==j//v
+# 4) 唯一的变量是t     =>     t的变化影响的是 k', j'及对后边的j来说之前的j',k'
+# 数学推导状态转移方程：=========================
 # 原方程 dp[i][j] = max{ dp[i+1][j - t*v] + t*w | 0 ≤ t ≤ min(c, j // v) }
-#       => dp[i][r + k*v] = max{ dp[i+1][r + k*v - t*v] + t*w }
-#       => dp[i][r + k*v] = max{ dp[i+1][r+(k-t)*v] - (k-t)*w + k*w }
-#   t的取值范围:[0, c]
-#   另k' = k-t,则
-#       => dp[i][r + k*v] = max{ dp[i+1][r+(k')*v] - (k')*w + k*w }
+#       =>      dp[i][r + k*v] = max{ dp[i+1][r + k*v - t*v] + t*w }
+#       =>      dp[i][r + k*v] = max{ dp[i+1][r+(k-t)*v] - (k-t)*w + k*w }
+#   t的取值范围:[0, c]，另k' = k-t, k'的取值范围为：[k-c, k]，当前窗口的大小则：
+#       =>      dp[i][r + k*v] = max{ dp[i+1][r+(k')*v] - (k')*w + k*w }
 #   6) k'的取值范围为：[k-c, k]        [j//v - c, j//v]
 # 比如c=3, v=2, w
 # dp[i][1]  = max{ dp[i+1][1]  + 0w }
@@ -121,7 +128,7 @@ def g(V, W, C, X):
 #       由于我们存放dp[i+1][j']-k'w, 那只能通过当前的j,k计算出j',k'了
 #               k' == k-c-1为过期的左边界
 #               j' == (k') * v + r 为过期的
-#   xxx， 不可以只存储dp[i+1][j']-k'w，因为在q[0] == dp[i+1][expired_j] + (expired_k) * v
+#   note：不可以只存储dp[i+1][j']-k'w，因为在q[0] == dp[i+1][expired_j] + (expired_k) * v
 #       是比较的值有可能不是过期的元素，但因为值相同所以被移除了队列
 #       所以窗口至少得存储k,或j
 def h(V, W, C, X):
@@ -132,8 +139,11 @@ def h(V, W, C, X):
         v, w, c = V[i], W[i], C[i]
         for r in range(min(X + 1, v)):     # 2) r 0,1,2,...,v-1
             q = deque()
-            for j in range(r, X + 1, v):    # 3)  5) 每回+v也就是 t+=1 每回选择了一个t
-                k = j // v                  # 4)  6), 当前是k，对于后边的来说他是k'
+            # for j in range(r, X + 1, v):    # 2)  4) 每回+v也就是 t+=1 每回选择了一个t
+            #     k = j // v                  # 3), 当前是k，对于后边的来说他是k'
+            j = r
+            for k in range((X-r)//v + 1):    # 2)  4) 每回+v也就是 t+=1 每回选择了一个t
+                # j = r + k * v                  # 3), 当前是k，对于后边的来说他是k'
                 val = dp[i+1][j] - k * w
                 while q and q[-1][1] <= val:
                     q.pop()
@@ -142,7 +152,7 @@ def h(V, W, C, X):
                 if q[0][0] == expired_k:     # 6) 确保k'的取值范围
                     q.popleft()
                 dp[i][j] = q[0][1] + k * w
-    # print(*dp, sep='\n')
+                j += v      # 多种表示k,j的写法
     # print(dp)
     return dp[0][X]
 
