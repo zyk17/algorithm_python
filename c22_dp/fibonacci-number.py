@@ -17,12 +17,12 @@ class Solution:
         [lambda1, 0],
         [0, lambda2]
     ])
-    S = np.array([
+    X = np.array([
         [lambda1, lambda2],
         [1, 1]
     ])
-    S_inv = np.linalg.inv(S)
-    x_0 = np.array([1, 0])
+    X_inv = np.linalg.inv(X)
+    f_0 = np.array([1, 0])
     # 模拟
     def fib(self, n: int) -> int:
         def f(n):
@@ -61,10 +61,10 @@ class Solution:
     # 特征值分解，矩阵快速幂
     def fib4(self, n: int) -> int:
         if n < 2: return n
-        # x_n = (AA...A).dot(x_0)   = (S ΛΛ...Λ S逆 ).dot(x_0) = (S(Λ^n)S逆).dot(x_0)
-        x_n = Solution.S.dot(Solution.Λ ** n).dot(Solution.S_inv).dot(Solution.x_0)
-        # print(x_n)
-        return int(round(x_n[1]))
+        # f_n = (AA...A).dot(x_0)   = (X ΛΛ...Λ X逆 ).dot(f_0) = (X(Λ^n)X逆).dot(f_0)
+        f_n = Solution.X.dot(Solution.Λ ** n).dot(Solution.X_inv).dot(Solution.f_0)
+        # print(f_n)
+        return int(round(f_n[1]))
 
 s = Solution()
 for n in range(10000):
