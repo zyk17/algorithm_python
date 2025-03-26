@@ -18,7 +18,7 @@ class Solution:
     def lengthOfLIS2(self, nums: List[int]) -> int:
         n = len(nums)
         ends = [nums[0]]
-        # 在ends种找 >= num 的最左位置
+        # 在ends 中找 >= num 的最左位置
         def find(num):
             l, r = 0, len(ends) - 1
             res = 0
@@ -46,7 +46,7 @@ class Solution:
         # 当一个nums[i]在ends中查找：
         #       在ends中找 >= nums[i]的最左位置
         #       1) ends[find] == nums[i]    pass
-        #       2) ends[find] <  nums[i]    说明当前元素比ends中所有元素都大，新增到ends中
+        #       2) nums[i]                  比ends[-1] 都要大的话
         #       1) ends[find] > nums[i]     说明后续的元素，如果想要找到find+1个长度的递增子序列，那么我就是这时候最好的结尾（足够小）
         for i in range(1, n):
             k = bisect.bisect_left(ends, nums[i])
@@ -69,6 +69,13 @@ class Solution:
         return len(ends)
 
 nums = [2,3,1,4,2,1,3,5,4,2,5,1]
-# nums = [10,9,2,5,3,7,101,18]
 s = Solution()
 print(s.lengthOfLIS3(nums))
+
+arr = [1, 2, 3 , 5]
+print(bisect.bisect_left(arr, 4))
+print(bisect.bisect_right(arr, 4))
+print(bisect.bisect_left(arr, 5))
+print(bisect.bisect_right(arr, 5))
+print(bisect.bisect_left(arr, 6))
+print(bisect.bisect_right(arr, 6))
