@@ -3,6 +3,7 @@ z算法
 '''
 from typing import List
 
+# z[i]: s[i:z[i]] 与 s[0:z[i]] 完全相等
 def z_table(s: str) -> List[int]:
     n = len(s)
     z = [0] * n
@@ -19,6 +20,7 @@ def z_table(s: str) -> List[int]:
         i += 1
     return z
 
+# e[i]: s1[i:e[i]] 与 s2[0:e[i]] 完全相等
 def e_table(s1: str, s2: str) -> List[int]:
     m, n = len(s1), len(s2)
     e = [0] * m
