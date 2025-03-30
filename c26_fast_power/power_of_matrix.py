@@ -29,7 +29,7 @@ def power4(A, n):
 
 
 if __name__ == "__main__":
-	A = np.array([[1,1],
+	A = np.array([[1,1]
 	              [1,0]])
 	n = 10
 	print(power(A, n))
