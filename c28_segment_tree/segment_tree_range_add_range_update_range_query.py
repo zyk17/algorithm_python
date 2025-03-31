@@ -2,7 +2,7 @@
 线段树
 区间 add
 区间 update
-区间 query
+区间 query累加和
 '''
 import random
 from typing import List
