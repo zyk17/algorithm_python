@@ -28,7 +28,7 @@ class AllOne:
             if self.root.next is self.root or self.root.next.count > 1:
                 self.nodes[key] = self.root.insert(Node(key, 1))
             else:
-                self.root.next.keys.add(key)
+                self.root.next.keys.lazy_add(key)
                 self.nodes[key] = self.root.next
         else:
             cur = self.nodes[key]
@@ -36,7 +36,7 @@ class AllOne:
             if nxt is self.root or nxt.count > cur.count + 1:
                 self.nodes[key] = cur.insert(Node(key, cur.count + 1))
             else:
-                nxt.keys.add(key)
+                nxt.keys.lazy_add(key)
                 self.nodes[key] = nxt
             cur.keys.remove(key)
             if len(cur.keys) == 0:
@@ -51,7 +51,7 @@ class AllOne:
             if pre is self.root or pre.count < cur.count - 1:
                 self.nodes[key] = cur.prev.insert(Node(key, cur.count - 1))
             else:
-                pre.keys.add(key)
+                pre.keys.lazy_add(key)
                 self.nodes[key] = pre
         cur.keys.remove(key)
         if len(cur.keys) == 0:
