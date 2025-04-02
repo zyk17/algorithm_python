@@ -126,24 +126,21 @@ class AVL:
 
     def get(self, key):
         target = self._get(self.root, key)
+        if not target: raise KeyError(key)
         return target.value
 
     def remove(self, key):
         self.root = self._delete(self.root, key)
 
-    def __getitem__(self, key):
-        target = self._get(self.root, key)
-        if not target: raise KeyError(key)
-        return target.value
-
     def size(self):
         return self.size
 
+    __getitem__ = get
     __setitem__ = put
     __delitem__ = remove
     __len__ = size
 
-    def bisect_left(self, key):
+    def floor(self, key):
         def f(root):
             if root is None: return float('-inf')
             if key < root.key:
@@ -155,7 +152,7 @@ class AVL:
 
         return f(self.root)
 
-    def bisect_right(self, key):
+    def ceil(self, key):
         def f(root):
             if root is None: return float('inf')
             if key < root.key:
