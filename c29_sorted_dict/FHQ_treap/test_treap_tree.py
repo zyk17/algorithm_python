@@ -19,22 +19,18 @@ class TreapTree:
     def __init__(self):
         self.root = None
         self.size = 0
-        self.sentinel_smaller = Node(None, None)
-        self.sentinel_larger = Node(None, None)
 
     def split(self, root, key):
-        def f(smaller, larger, cur):
-            if not cur:
-                smaller.right = larger.left = None
-            else:
-                if cur.key <= key:
-                    smaller.right = cur
-                    f(smaller.right, larger, cur.right)    # 我都小了，只用去右侧看
-                else:
-                    larger.left = cur
-                    f(smaller, larger.left, cur.left)       # 我都大了，只用去左侧看
-        f(self.sentinel_smaller, self.sentinel_larger, root)
-        return self.sentinel_smaller.right, self.sentinel_larger.left
+        if not root:
+            return None, None
+        if root.key <= key:
+            left_sub, right_sub = self.split(root.right, key)   # 当前左侧都小于，去右侧继续看
+            root.right = left_sub
+            return root, right_sub
+        else:
+            left_sub, right_sub = self.split(root.left, key)
+            root.left = right_sub
+            return left_sub, root
 
     def merge(self, small_root, large_root):
         if not small_root: return large_root
