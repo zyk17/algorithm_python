@@ -1,5 +1,5 @@
 '''
-AVL 动态空间实现
+Treap 动态空间实现
 '''
 import random
 
