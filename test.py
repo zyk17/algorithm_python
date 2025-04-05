@@ -2,8 +2,17 @@
 # sys.stdout.write(str(n) + '\n')
 
 
+def f():
+    print("hello")
+    return True
 
-try:
-    a = 1 / 0
-except KeyError:
-    print("捕获到了除零异常或值错误异常！")
+print("=======")
+True and f()
+print("=======")
+False and f()
+print("=======")
+
+res = False or (None and f())
+print(res)
+print("========")
+print(0 + None)
