@@ -180,3 +180,7 @@ def sales_person_f(sales_person: pd.DataFrame, company: pd.DataFrame, orders: pd
     except:
         return sales_person[['name']]
 
+
+def project_employees_i(project: pd.DataFrame, employee: pd.DataFrame) -> pd.DataFrame:
+    project = project.merge(employee, left_on='employee_id', right_on='employee_id', how='left')
+    return project.groupby('project_id')['experience_years'].mean().reset_index(name = 'average_years').round(2)
