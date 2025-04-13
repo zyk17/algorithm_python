@@ -184,3 +184,50 @@ def sales_person_f(sales_person: pd.DataFrame, company: pd.DataFrame, orders: pd
 def project_employees_i(project: pd.DataFrame, employee: pd.DataFrame) -> pd.DataFrame:
     project = project.merge(employee, left_on='employee_id', right_on='employee_id', how='left')
     return project.groupby('project_id')['experience_years'].mean().reset_index(name = 'average_years').round(2)
+
+
+def rising_temperature(weather: pd.DataFrame) -> pd.DataFrame:
+    # 将 recordDate 列转换为日期时间类型
+    weather['recordDate'] = pd.to_datetime(weather['recordDate'])
+    # 计算前一天的日期
+    weather['prev_date'] = weather['recordDate'] - pd.Timedelta(days=1)
+    # 将原表和包含前一天日期的表进行连接
+    merged = pd.merge(weather, weather, left_on='prev_date', right_on='recordDate', suffixes=('', '_prev'))
+    # 筛选出温度比前一天高的记录
+    result = merged[merged['temperature'] > merged['temperature_prev']][['id']]
+    return result
+
+# data = [[1, '2015-01-01', 10], [2, '2015-01-02', 25], [3, '2015-01-03', 20], [4, '2015-01-04', 30]]
+# weather = pd.DataFrame(data, columns=['id', 'recordDate', 'temperature']).astype({'id':'Int64', 'recordDate':'datetime64[ns]', 'temperature':'Int64'})
+# print(rising_temperature(weather))
+
+
+def trips_and_users(trips: pd.DataFrame, users: pd.DataFrame) -> pd.DataFrame:
+    trips = trips.merge(users, left_on='client_id', right_on='users_id', how='left')\
+                .merge(users, left_on='driver_id', right_on='users_id', how='left')
+    trips = trips[(trips['banned_y'] == 'No') & (trips['banned_x'] == 'No')]
+    trips = trips[(trips['request_at'] >= '2013-10-01') & (trips['request_at'] <= '2013-10-03')]
+    days = []
+    cancel_rate = []
+    for day in ['2013-10-01', '2013-10-02', '2013-10-03']:
+        day_trip = trips[trips['request_at'] == day]
+        n_canceled = len(day_trip[day_trip['status'] != 'completed'])
+        n_total = len(day_trip)
+        if n_total:
+            days.append(day)
+            cancel_rate.append( round(n_canceled / n_total, 2) )
+    return pd.DataFrame({'Day': days, 'Cancellation Rate': cancel_rate})
+
+
+
+data = [['1', '1', '10', '1', 'completed', '2013-10-01'], ['2', '2', '11', '1', 'cancelled_by_driver', '2013-10-01'], ['3', '3', '12', '6', 'completed', '2013-10-01'], ['4', '4', '13', '6', 'cancelled_by_client', '2013-10-01'], ['5', '1', '10', '1', 'completed', '2013-10-02'], ['6', '2', '11', '6', 'completed', '2013-10-02'], ['7', '3', '12', '6', 'completed', '2013-10-02'], ['8', '2', '12', '12', 'completed', '2013-10-03'], ['9', '3', '10', '12', 'completed', '2013-10-03'], ['10', '4', '13', '12', 'cancelled_by_driver', '2013-10-03']]
+trips = pd.DataFrame(data, columns=['id', 'client_id', 'driver_id', 'city_id', 'status', 'request_at']).astype({'id':'Int64', 'client_id':'Int64', 'driver_id':'Int64', 'city_id':'Int64', 'status':'object', 'request_at':'object'})
+data = [['1', 'No', 'client'], ['2', 'Yes', 'client'], ['3', 'No', 'client'], ['4', 'No', 'client'], ['10', 'No', 'driver'], ['11', 'No', 'driver'], ['12', 'No', 'driver'], ['13', 'No', 'driver']]
+users = pd.DataFrame(data, columns=['users_id', 'banned', 'role']).astype({'users_id':'Int64', 'banned':'object', 'role':'object'})
+print(trips_and_users(trips, users))
+
+
+
+
+
+

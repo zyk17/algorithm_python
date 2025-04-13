@@ -1,5 +1,5 @@
 '''
-https://leetcode.cn/problems/word-break/description/?envType=study-plan-v2&envId=top-interview-150
+https://leetcode.cn/problems/word-break/description
 '''
 from typing import List
 from functools import cache
@@ -20,7 +20,6 @@ class Solution:
 
     def wordBreak(self, s: str, wordDict: List[str]) -> bool:
         self.root = Node()
-        self.s = s
         for word in wordDict:
             self.insert(word)
         n = len(s)
@@ -40,7 +39,6 @@ class Solution:
 
     def wordBreak2(self, s: str, wordDict: List[str]) -> bool:
         self.root = Node()
-        self.s = s
         for word in wordDict:
             self.insert(word)
         n = len(s)
