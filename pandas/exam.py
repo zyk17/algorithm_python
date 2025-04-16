@@ -218,16 +218,56 @@ def trips_and_users(trips: pd.DataFrame, users: pd.DataFrame) -> pd.DataFrame:
             cancel_rate.append( round(n_canceled / n_total, 2) )
     return pd.DataFrame({'Day': days, 'Cancellation Rate': cancel_rate})
 
+# data = [['1', '1', '10', '1', 'completed', '2013-10-01'], ['2', '2', '11', '1', 'cancelled_by_driver', '2013-10-01'], ['3', '3', '12', '6', 'completed', '2013-10-01'], ['4', '4', '13', '6', 'cancelled_by_client', '2013-10-01'], ['5', '1', '10', '1', 'completed', '2013-10-02'], ['6', '2', '11', '6', 'completed', '2013-10-02'], ['7', '3', '12', '6', 'completed', '2013-10-02'], ['8', '2', '12', '12', 'completed', '2013-10-03'], ['9', '3', '10', '12', 'completed', '2013-10-03'], ['10', '4', '13', '12', 'cancelled_by_driver', '2013-10-03']]
+# trips = pd.DataFrame(data, columns=['id', 'client_id', 'driver_id', 'city_id', 'status', 'request_at']).astype({'id':'Int64', 'client_id':'Int64', 'driver_id':'Int64', 'city_id':'Int64', 'status':'object', 'request_at':'object'})
+# data = [['1', 'No', 'client'], ['2', 'Yes', 'client'], ['3', 'No', 'client'], ['4', 'No', 'client'], ['10', 'No', 'driver'], ['11', 'No', 'driver'], ['12', 'No', 'driver'], ['13', 'No', 'driver']]
+# users = pd.DataFrame(data, columns=['users_id', 'banned', 'role']).astype({'users_id':'Int64', 'banned':'object', 'role':'object'})
+# print(trips_and_users(trips, users))
 
 
-data = [['1', '1', '10', '1', 'completed', '2013-10-01'], ['2', '2', '11', '1', 'cancelled_by_driver', '2013-10-01'], ['3', '3', '12', '6', 'completed', '2013-10-01'], ['4', '4', '13', '6', 'cancelled_by_client', '2013-10-01'], ['5', '1', '10', '1', 'completed', '2013-10-02'], ['6', '2', '11', '6', 'completed', '2013-10-02'], ['7', '3', '12', '6', 'completed', '2013-10-02'], ['8', '2', '12', '12', 'completed', '2013-10-03'], ['9', '3', '10', '12', 'completed', '2013-10-03'], ['10', '4', '13', '12', 'cancelled_by_driver', '2013-10-03']]
-trips = pd.DataFrame(data, columns=['id', 'client_id', 'driver_id', 'city_id', 'status', 'request_at']).astype({'id':'Int64', 'client_id':'Int64', 'driver_id':'Int64', 'city_id':'Int64', 'status':'object', 'request_at':'object'})
-data = [['1', 'No', 'client'], ['2', 'Yes', 'client'], ['3', 'No', 'client'], ['4', 'No', 'client'], ['10', 'No', 'driver'], ['11', 'No', 'driver'], ['12', 'No', 'driver'], ['13', 'No', 'driver']]
-users = pd.DataFrame(data, columns=['users_id', 'banned', 'role']).astype({'users_id':'Int64', 'banned':'object', 'role':'object'})
-print(trips_and_users(trips, users))
+def count_occurrences(files: pd.DataFrame) -> pd.DataFrame:
+    bull_cnt = files['content'].str.contains(' bull ', regex=False).sum()
+    bear_cnt = files['content'].str.contains(' bear ', regex=False).sum()
+    return pd.DataFrame({'word': ['bull', 'bear'], 'count': [bull_cnt, bear_cnt],})
 
 
+def count_rich_customers(store: pd.DataFrame) -> pd.DataFrame:
+    df = store.groupby('customer_id')['amount'].max().reset_index(name='max_amount')
+    cnt = (df['max_amount'] > 500).sum()
+    return pd.DataFrame({'rich_count': [cnt]})
+
+def food_delivery(delivery: pd.DataFrame) -> pd.DataFrame:
+    all_cnt = len(delivery)
+    immediate_cnt = (delivery['order_date'] == delivery['customer_pref_delivery_date']).sum()
+    return pd.DataFrame({'immediate_percentage': [round(immediate_cnt / all_cnt * 100, 2)]})
+
+def ads_performance(ads: pd.DataFrame) -> pd.DataFrame:
+    groupby = ads.groupby('ad_id')
+    stats = groupby.agg(
+        n_clicked=('action', lambda x: (x=='Clicked').sum()),
+        n_viewed=('action', lambda x: (x=='Viewed').sum())
+    ).reset_index()
+    stats['ctr'] = .0
+    indices = (stats['n_clicked'] + stats['n_viewed']) != 0
+    stats.loc[indices, 'ctr'] = (stats['n_clicked'] / (stats['n_clicked'] + stats['n_viewed']) * 100).round(2)
+    stats.sort_values(by = ['ctr','ad_id'], ascending=[False, True], inplace=True)
+    return stats[:][['ad_id', 'ctr']]
+
+# data = [[1, 1, 'Clicked'], [2, 2, 'Clicked'], [3, 3, 'Viewed'], [5, 5, 'Ignored'], [1, 7, 'Ignored'], [2, 7, 'Viewed'], [3, 5, 'Clicked'], [1, 4, 'Viewed'], [2, 11, 'Viewed'], [1, 2, 'Clicked']]
+# ads = pd.DataFrame(data, columns=['ad_id', 'user_id', 'action']).astype({'ad_id':'Int64', 'user_id':'Int64', 'action':'object'})
+# print(ads_performance(ads))
 
 
+def accepted_candidates(candidates: pd.DataFrame, rounds: pd.DataFrame) -> pd.DataFrame:
+    df = rounds.groupby('interview_id')['score'].sum()
+    df = candidates.merge(df, left_on='interview_id', right_on='interview_id', how='left')
+    indices = (df['score'] > 15) & (df['years_of_exp'] >= 2)
+    return df[indices][['candidate_id']]
+
+data = [[11, 'Atticus', 1, 101], [9, 'Ruben', 6, 104], [6, 'Aliza', 10, 109], [8, 'Alfredo', 0, 107]]
+candidates = pd.DataFrame(data, columns=['candidate_id', 'name', 'years_of_exp', 'interview_id']).astype({'candidate_id':'Int64', 'name':'object', 'years_of_exp':'Int64', 'interview_id':'Int64'})
+data = [[109, 3, 4], [101, 2, 8], [109, 4, 1], [107, 1, 3], [104, 3, 6], [109, 1, 4], [104, 4, 7], [104, 1, 2], [109, 2, 1], [104, 2, 7], [107, 2, 3], [101, 1, 8]]
+rounds = pd.DataFrame(data, columns=['interview_id', 'round_id', 'score']).astype({'interview_id':'Int64', 'round_id':'Int64', 'score':'Int64'})
+print(accepted_candidates(candidates, rounds))
 
 
