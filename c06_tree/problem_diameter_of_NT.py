@@ -1,7 +1,7 @@
 '''
 https://leetcode.cn/problems/diameter-of-n-ary-tree
 '''
-from typing import Optional
+from typing import Optional, List
 
 
 # Definition for a Node.
