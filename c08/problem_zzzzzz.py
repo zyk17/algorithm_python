@@ -151,6 +151,32 @@ class Solution:
                 add(rowi, scale(mat2[t], mat1[i][t]))
             res.append(rowi)
         return res
+    
+    def countLetters(self, s: str) -> int:
+        n = len(s)
+        i = 0
+        while i < n:
+            j = i
+            while j < n and s[j] == s[i]:
+                j += 1
+            length = j - i
+            i = j
+            res += (length * (length + 1)) // 2
+        return res
+    def guessMajority(self, reader: 'ArrayReader') -> int:
+        n = reader.length()
+        if n == 1: return 0
+        cnt = [0] * n
+        for i in range(3, n):
+            cnt[i] = reader.query(i-3, i-2, i-1, i)
+        for i in range(1, n):
+            if cnt[i] == 4:
+                return i
+        for i in range(1, n):
+            if cnt[i] == 2:
+                return 0
+        return -1
+
 
 mat1 = [[1,0,-1],
         [-1,0,3]]
