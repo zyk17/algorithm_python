@@ -59,9 +59,7 @@ class Solution:
                 odd_shown = True
         return True
 
-    def areSentencesSimilar(
-        self, sentence1: List[str], sentence2: List[str], similarPairs: List[List[str]]
-    ) -> bool:
+    def areSentencesSimilar(self, sentence1: List[str], sentence2: List[str], similarPairs: List[List[str]]) -> bool:
         m, n = len(sentence1), len(sentence2)
         if m != n:
             return False
@@ -184,6 +182,6 @@ class Solution:
         return res
 
 
-nums = [1,3,2,3,3]
+nums = [1, 3, 2, 3, 3]
 k = 2
 print(Solution().countSubarrays(nums, k))
